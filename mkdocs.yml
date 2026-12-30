@@ -49,6 +49,9 @@ nav:
   - CLI reference: cli.md
   - Cookbook: examples.md
   - Architecture: architecture.md
+  - Benchmarks: benchmarks.md
+  - About: about.md
+  - FAQ: faq.md
   - Sources: sources.md
   - Performance: performance.md
   - As a library: library.md
