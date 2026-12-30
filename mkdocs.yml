@@ -24,21 +24,28 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+  header:
+    autohide: true
   features:
     - navigation.instant
     - navigation.tabs
     - navigation.top
     - navigation.footer
+    - content.code.annotate
     - content.code.copy
     - content.tabs.link
     - toc.follow
     - search.suggest
     - search.highlight
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/hridaydutta123/blacklisturl
 
 nav:
   - Home: index.md
   - Quick start: quickstart.md
   - CLI reference: cli.md
+  - Cookbook: examples.md
   - Sources: sources.md
   - Performance: performance.md
   - As a library: library.md
