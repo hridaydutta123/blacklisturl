@@ -70,6 +70,7 @@ include = ["src", "tests", "docs", "scripts", "README.md", "LICENSE", "CHANGELOG
 line-length = 100
 target-version = "py311"
 src = ["src", "tests"]
+extend-exclude = ["legacy/*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
