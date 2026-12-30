@@ -48,8 +48,6 @@ bad key degrades gracefully instead of failing the whole batch.
 from blacklisturl.checker import Checker
 from blacklisturl.blocklist import Blocklist
 
-report = Checker(lists=[Blocklist.bundled()]).check(
-    ["http://www.babinet.cz/index.html"]
-)[0]
+report = Checker(lists=[Blocklist.bundled()]).check(["http://www.babinet.cz/index.html"])[0]
 print(report.flagged, report.categories)
 ```
