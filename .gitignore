@@ -1,1 +1,30 @@
 apikeys.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+.envrc
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+.coverage.*
+dist/
+build/
+*.egg-info/
+*.egg/
+src/*.egg-info
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# blacklisturl
+/site/
+.cache/blacklisturl/

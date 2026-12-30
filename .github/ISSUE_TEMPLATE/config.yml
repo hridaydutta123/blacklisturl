@@ -1,0 +1,10 @@
+contact:
+  url: https://github.com/hridaydutta123/blacklisturl/issues/new/choose
+
+issue_forms:
+  - id: bug-report
+    name: Bug report
+    description: Report a reproducible bug
+  - id: feature-request
+    name: Feature request
+    description: Suggest an idea or new source

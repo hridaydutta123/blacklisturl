@@ -1,0 +1,21 @@
+---
+name: Feature request
+about: Suggest an idea for blacklisturl
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: Problem or idea
+      description: What would you like blacklisturl to do that it cannot today?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Approach (optional)
+      description: How you would implement it, if you have an idea
+  - type: checkboxes
+    attributes:
+      label: Offer
+      options:
+        - label: I can open a PR for this

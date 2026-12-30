@@ -1,0 +1,30 @@
+---
+name: Bug report
+about: Report a reproducible bug in blacklisturl
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "## Before you file\n\nPlease search open and closed issues first.\n\n## What happens\n\nPaste the command you ran and the output:\n\n```console\n$ blacklisturl check ...\n```\n\n## What you expected\n\n## Your environment\n\n- OS / version:\n- `blacklisturl --version`:\n- Sources used (`--sources`, keys configured?):\n"
+  - type: textarea
+    attributes:
+      label: Reproduction steps
+      description: Minimal commands to reproduce
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual output
+      render: shell
+  - type: textarea
+    attributes:
+      label: Expected output
+  - type: checkboxes
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched existing issues
+          required: true
+        - label: No API keys are in the output I paste
+          required: true
