@@ -177,13 +177,13 @@ checker = Checker(
 )
 report = checker.check(["http://www.babinet.cz/index.html"])[0]
 
-report.url          # "http://www.babinet.cz/index.html"
-report.canonical    # normalised form
-report.host         # "www.babinet.cz"
-report.flagged      # True
-report.categories   # ["phishing"]
-report.errors       # {} — unless a source failed
-report.to_dict()    # JSON-friendly dict
+report.url  # "http://www.babinet.cz/index.html"
+report.canonical  # normalised form
+report.host  # "www.babinet.cz"
+report.flagged  # True
+report.categories  # ["phishing"]
+report.errors  # {} — unless a source failed
+report.to_dict()  # JSON-friendly dict
 ```
 
 Each source yields one `Verdict` (service, flagged, detail, categories).
@@ -201,8 +201,8 @@ checker = Checker(lists=[Blocklist.bundled(), my_list])
 ```python
 from blacklisturl.config import load_keys
 
-keys = load_keys()   # env > TOML > legacy apikeys.txt
-keys.safebrowsing    # str | None
+keys = load_keys()  # env > TOML > legacy apikeys.txt
+keys.safebrowsing  # str | None
 ```
 
 ## Data
