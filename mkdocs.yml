@@ -48,6 +48,7 @@ nav:
   - Quick start: quickstart.md
   - CLI reference: cli.md
   - Cookbook: examples.md
+  - Tutorials: tutorials.md
   - Architecture: architecture.md
   - Benchmarks: benchmarks.md
   - About: about.md

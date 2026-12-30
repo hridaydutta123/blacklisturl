@@ -48,3 +48,14 @@ jobs:
 
       - name: Docs build strict
         run: uv pip install mkdocs mkdocs-material && uv run python -m mkdocs build --strict
+
+      - name: Degenerate-input sweep
+        run: |
+          mkdir -p /tmp/degen
+          printf '' > /tmp/degen/empty.txt
+          printf 'https://example.com/clean\n' > /tmp/degen/one.txt
+          printf '# comment\n\nhttps://example.com/clean\n' > /tmp/degen/comments.txt
+          test "$(uv run blacklisturl check --offline -f /tmp/degen/empty.txt; echo $?)" = "2"
+          uv run blacklisturl check --offline -f /tmp/degen/one.txt
+          uv run blacklisturl check --offline -f /tmp/degen/comments.txt
+          uv run blacklisturl check --offline --no-local --sources openphish 'https://example.com/'
