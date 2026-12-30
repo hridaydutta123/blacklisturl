@@ -35,16 +35,16 @@ jobs:
           uv pip install -e '.[dev]'
 
       - name: Lint (ruff)
-        run: ruff check .
+        run: uv run ruff check .
 
       - name: Format check (ruff format --check)
-        run: ruff format --check .
+        run: uv run ruff format --check .
 
       - name: Type check (mypy strict)
-        run: mypy
+        run: uv run mypy
 
       - name: Tests (no network, canned responses only)
-        run: pytest
+        run: uv run pytest
 
       - name: Docs build strict
-        run: uv pip install mkdocs mkdocs-material && python -m mkdocs build --strict
+        run: uv pip install mkdocs mkdocs-material && uv run python -m mkdocs build --strict
