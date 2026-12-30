@@ -7,6 +7,8 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  logo: img/logo.svg
+  favicon: img/logo.svg
   icon:
     repo: fontawesome/brands/github
   palette:
@@ -46,6 +48,7 @@ nav:
   - Quick start: quickstart.md
   - CLI reference: cli.md
   - Cookbook: examples.md
+  - Architecture: architecture.md
   - Sources: sources.md
   - Performance: performance.md
   - As a library: library.md
@@ -77,3 +80,6 @@ markdown_extensions:
 
 extra:
   generator: false
+
+extra_css:
+  - stylesheets/extra.css
