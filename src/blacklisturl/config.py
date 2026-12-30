@@ -5,8 +5,7 @@ Precedence (highest first):
 1. Environment: ``BLACKLISTURL_GOOGLE_SAFE_BROWSING_KEY``,
    ``BLACKLISTURL_VIRUSTOTAL_KEY``, ``BLACKLISTURL_URLHAUS_KEY``.
 2. TOML file at ``$BLACKLISTURL_CONFIG`` or ``~/.config/blacklisturl/config.toml``.
-3. Legacy ``apikeys.txt`` (ConfigParser format) in the current directory —
-   the format the original 2017 script used.
+3.    Legacy ``apikeys.txt`` (ConfigParser format).
 """
 
 from __future__ import annotations

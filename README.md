@@ -2,7 +2,7 @@
 
 **blacklisturl**
 
-Check URLs against an offline blocklist and online threat-intelligence services — from the command line, with keys or without.
+Check URLs against blocklists and threat-intelligence services — offline by default, online when you have keys.
 
 [![CI](https://github.com/hridaydutta123/blacklisturl/actions/workflows/ci.yml/badge.svg)](https://github.com/hridaydutta123/blacklisturl/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/hridaydutta123/blacklisturl)](https://github.com/hridaydutta123/blacklisturl/releases)
@@ -16,24 +16,6 @@ Check URLs against an offline blocklist and online threat-intelligence services 
 </div>
 
 ---
-
-## Why blacklisturl?
-
-Most URL checkers need an API key before they answer anything. **blacklisturl
-ships its own blocklist** — 135,076 known defacement and phishing URLs plus
-2,122 defaced hosts — so it is useful the second it is installed, with no
-network and no keys. Add keys and it queries Safe Browsing, VirusTotal and
-URLhaus in the same pass, and merges everything into one verdict per URL.
-
-| | blacklisturl | original script |
-|---|---|---|
-| Runtime | Python 3.11+ | Python 2.7 |
-| Offline check | **135k bundled URLs + hosts** | none |
-| Online sources | Safe Browsing v4, VirusTotal v3, URLhaus, OpenPhish | Safe Browsing v4, VirusTotal **v2** (retired), PhishTank, Web-of-Trust (**discontinued**) |
-| Remote responses | parsed as JSON | `eval()`'d |
-| Exit code for scripts | **0 clean / 1 listed / 2 error** | always 0 |
-| Output | table, JSON, CSV | appended CSV |
-| Tests, CI, types, docs | yes | none |
 
 ## Quick start
 
@@ -58,8 +40,8 @@ $ echo $?
 The exit code makes it a drop-in filter for shell pipelines: **0** nothing
 flagged, **1** at least one URL listed, **2** usage or runtime error.
 
-Check a whole file (one URL per line, or the `name<TAB>url` format of the
-bundled research corpus), print only the flagged ones:
+Check a whole file (one URL per line, or `name<TAB>url` lines), printing only
+the flagged ones:
 
 ```console
 $ blacklisturl check -q -f urls.txt
@@ -71,11 +53,11 @@ http://12com.net/                  LISTED  local: host listed (defacement)
 
 | Source | Needs a key? | What it adds |
 |---|---|---|
-| `local` | no | Bundled blocklist built from the research corpus in [`data/`](data/README.md): exact-URL matches for 135,076 defacement/phishing URLs, host-level matches for 2,122 defaced sites |
-| `openphish` | no | [OpenPhish](https://openphish.com) community phishing feed, cached locally (`blacklisturl update`) |
-| `safebrowsing` | yes (free) | [Google Safe Browsing v4](https://developers.google.com/safe-browsing/v4): malware, social engineering, unwanted software, potentially harmful applications — batched, 500 URLs per call |
-| `virustotal` | yes (free) | [VirusTotal v3](https://docs.virustotal.com/) URL analysis: engine counts, polled until complete |
-| `urlhaus` | yes (free) | [abuse.ch URLhaus](https://urlhaus.abuse.ch/api/): malware-distribution URLs with threat tags |
+| `local` | no | Bundled blocklist: 135,076 defacement/phishing URLs plus 2,122 defaced hosts — works completely offline |
+| `openphish` | no | OpenPhish community phishing feed, cached with `blacklisturl update` |
+| `safebrowsing` | yes (free) | Google Safe Browsing v4 — malware, social engineering, unwanted software, potentially harmful applications — batched, 500 URLs per call |
+| `virustotal` | yes (free) | VirusTotal v3 URL analysis — engine counts, polled until complete |
+| `urlhaus` | yes (free) | abuse.ch URLhaus malware URLs, with threat tags |
 
 Pick a subset with `--sources local,urlhaus`; `--offline` skips every network
 source and still uses the cached OpenPhish feed.
@@ -83,7 +65,7 @@ source and still uses the cached OpenPhish feed.
 ### Configuring keys
 
 Keys are read from, in order of precedence: environment variables, a TOML
-file, and the legacy `apikeys.txt` the 2017 script used.
+file, and a legacy `apikeys.txt` in the current directory.
 
 ```sh
 export BLACKLISTURL_GOOGLE_SAFE_BROWSING_KEY=...
@@ -112,7 +94,7 @@ virustotal    VirusTotal v3                  no key
 urlhaus       abuse.ch URLhaus               no key
 ```
 
-Keys are never written to output, logs or error messages.
+Keys are never written to output, logs, or error messages.
 
 ## How it decides
 
@@ -123,12 +105,12 @@ parameters are sorted. So `HTTP://WWW.Babinet.cz:80/index.html?utm_source=x`
 finds `http://www.babinet.cz/index.html` in the list.
 
 - **Exact URL** listed → flagged with its category (`defacement` or `phishing`).
-- **Host** listed → flagged as `defacement`. Host entries are only created
-  for sites that were defaced as a whole; shared platforms such as
-  `pastehtml.com` or `*.github.io` stay at exact-URL granularity so one
-  phony page does not condemn the whole host.
-- A source that errors (bad key, quota, network) is reported as an error on
-  that URL and never aborts the run.
+- **Host** listed → flagged as `defacement`. Host entries cover sites
+  defaced as a whole; shared platforms such as `pastehtml.com` or
+  `*.github.io` stay at exact-URL granularity so one phony page does not
+  condemn the whole host.
+- A source that errors (bad key, quota, network) is reported on that URL and
+  never aborts the run or blocks the other sources.
 
 With `--follow-redirects` short links are resolved (a one-byte `Range`
 request — the body is never fetched) and **every hop of the chain is
@@ -145,12 +127,12 @@ https://example.com/,https://example.com/,example.com,clean,,,,
 
 `--format json` returns `{"flagged": bool, "checked": n, "results": [...]}` with
 per-source verdicts, categories, redirect chain and errors — ready for `jq`.
-Table output is coloured when stdout is a terminal (`--no-color` to disable).
+Table output is colourised when stdout is a terminal (`--no-color` to disable).
 
 ## Performance
 
 Measured on this project's CI-class runner (AMD EPYC, 4 vCPU, Python 3.13),
-bundled blocklist only. Every number is reproducible from the commands shown.
+bundled blocklist only. Every number is reproducible.
 
 | Workload | Wall time | Peak RSS |
 |---|---:|---:|
@@ -163,8 +145,8 @@ head -n 100000 data/name_and_url.txt > /tmp/urls.txt
 time blacklisturl check --offline -q -f /tmp/urls.txt
 ```
 
-The blocklist is pre-keyed at build time, so startup is one 1.6 MB gzip
-read and one JSON parse — no per-entry normalisation.
+The blocklist is pre-keyed at build time, so startup is one 1.6 MB gzip read
+and one JSON parse — no per-entry normalisation.
 
 ## Command-line reference
 
@@ -194,23 +176,44 @@ checker = Checker(
     services=[SafeBrowsing(Http(), key="...")],
 )
 report = checker.check(["http://www.babinet.cz/index.html"])[0]
-assert report.flagged and report.categories == ["phishing"]
+
+report.url          # "http://www.babinet.cz/index.html"
+report.canonical    # normalised form
+report.host         # "www.babinet.cz"
+report.flagged      # True
+report.categories   # ["phishing"]
+report.errors       # {} — unless a source failed
+report.to_dict()    # JSON-friendly dict
+```
+
+Each source yields one `Verdict` (service, flagged, detail, categories).
+Errors surface as entries in `report.errors`, never as raised exceptions.
+
+## Custom lists
+
+```python
+my_list = Blocklist(["http://evil.example/bad"], name="mine")
+checker = Checker(lists=[Blocklist.bundled(), my_list])
+```
+
+## API key discovery
+
+```python
+from blacklisturl.config import load_keys
+
+keys = load_keys()   # env > TOML > legacy apikeys.txt
+keys.safebrowsing    # str | None
 ```
 
 ## Data
 
-The repository ships two research datasets from the original project in
-[`data/`](data/README.md); `scripts/build_blocklist.py` derives the bundled
-blocklist from them. See [data/README.md](data/README.md) for schemas, counts
-and caveats (the corpus is a 2013 snapshot — it is a floor, not a ceiling;
-that is what the online sources are for).
+The repository ships research datasets used to build the bundled blocklist;
+see [data/README.md](data/README.md) for schemas, counts and caveats. The
+blocklist itself is derived by `scripts/build_blocklist.py` and pre-keyed so
+loading costs no per-entry normalisation.
 
-## What changed since the 2017 script
-
-The original `checkBlackListing.py` is kept under [`legacy/`](legacy/) for
-reference. It ran on Python 2 only, `eval()`'d a remote response, called two
-APIs that no longer exist, and appended to a CSV. The 2026 rewrite is a typed,
-tested Python package; see [CHANGELOG.md](CHANGELOG.md) for the full list.
+Only the blacklisturl code is MIT-licensed; the data files are research data
+carried as-is, with no new licence grant.
 
 ## Contributing
 
@@ -224,11 +227,16 @@ ruff check . && ruff format --check .
 mypy
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities
-privately as described in [SECURITY.md](SECURITY.md).
+CI runs these steps on Python 3.11–3.14. Add a test for new behaviour and
+keep coverage from dropping.
+
+Never commit API keys — use the `FakeAdapter` in `tests/conftest.py` to serve
+canned responses instead. Keep host-level entries whole-site only; shared
+platforms stay at exact-URL granularity.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), and report vulnerabilities privately
+as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 blacklisturl contributors. The datasets in `data/`
-are third-party research data with their own provenance — see
-[data/README.md](data/README.md).
+[MIT](LICENSE) © 2026 blacklisturl contributors.
